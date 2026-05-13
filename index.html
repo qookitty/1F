@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Cyntec 1F 無塵室落塵監控報告</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({startOnLoad:true, theme: 'neutral'});</script>
+    <style>
+        :root {
+            --primary-color: #004a99;
+            --accent-color: #f39c12;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #dee2e6;
+        }
+        body {
+            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header {
+            border-bottom: 3px solid var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        h1 { margin: 0; color: var(--primary-color); font-size: 24px; }
+        .timestamp { font-size: 14px; color: #666; text-align: right; }
+        
+        .section { margin-bottom: 30px; }
+        .section-title {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: white;
+        }
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: center;
+        }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        tr:nth-child(even) { background-color: #fafafa; }
+
+        .mermaid-container {
+            background: #fff;
+            padding: 20px;
+            border: 1px dashed #ccc;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1>Cyntec 1F 無塵室落塵監控報告</h1>
+            <div style="color: var(--primary-color); font-weight: bold;">報告編號：索引號 10399</div>
+        </div>
+        <div class="timestamp">
+            採樣時間：2026/05/13 11:48:45<br>
+            農曆：丙午年三月廿七
+        </div>
+    </header>
+
+    <!-- [P] Process -->
+    <div class="section">
+        <div class="section-title">[P] Process - 監測區域與流程位置</div>
+        <p>監控範圍：<strong>1F 無塵室</strong>。針對關鍵自動化生產設備進行環境落塵採樣分析。</p>
+        <ul>
+            <li><strong>黃光製程區：</strong>黃光乾外觀區、曝光機</li>
+            <li><strong>清洗刻蝕區：</strong>清洗機、銅線刻機</li>
+        </ul>
+    </div>
+
+    <!-- [Q] Quality -->
+    <div class="section">
+        <div class="section-title">[Q] Quality - 採集品質數據彙整</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>收集點位置名稱</th>
+                    <th>0.5uM 數量 (顆)</th>
+                    <th>5uM 數量 (顆)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>黃光乾外觀區</td>
+                    <td>6</td>
+                    <td>2</td>
+                </tr>
+                <tr>
+                    <td>曝光機</td>
+                    <td>14</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>清洗機</td>
+                    <td>36</td>
+                    <td>5</td>
+                </tr>
+                <tr>
+                    <td>銅線刻機</td>
+                    <td>42</td>
+                    <td>0</td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="font-size: 13px; color: #666;">※ 數據說明：單位為顆（Particles）。</p>
+    </div>
+
+    <!-- [V] Visualization -->
+    <div class="section">
+        <div class="section-title">[V] Visualization（視覺化）</div>
+        <div class="mermaid-container">
+            <div class="mermaid">
+                graph LR
+                    Root[1F 無塵室監控] --> ZoneA[黃光製程區]
+                    Root --> ZoneB[清洗刻蝕區]
+
+                    ZoneA --> S1["黃光乾外觀區<br/>(0.5uM: 6 | 5uM: 2)"]
+                    ZoneA --> S2["曝光機<br/>(0.5uM: 14 | 5uM: 1)"]
+
+                    ZoneB --> S3["清洗機<br/>(0.5uM: 36 | 5uM: 5)"]
+                    ZoneB --> S4["銅線刻機<br/>(0.5uM: 42 | 5uM: 0)"]
+
+                    style Root fill:#004a99,color:#fff
+                    style S1,S2,S3,S4 fill:#f9f9f9,stroke:#333
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        乾坤科技 (Cyntec) 自動化維護報告系統 | 報告人：黃清舟
+    </div>
+</div>
+
+</body>
+</html>
